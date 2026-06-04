@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佐藤 みなと — Portfolio</title>
+<meta name="description" content="デザインから実装まで一人で伴走するデザイナー兼エンジニアのポートフォリオ。アプリ・LP・ホームページ制作。">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Styles（順序重要: tokens → base → components） -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand"><span class="dot maru">M</span>佐藤 みなと</a>
+    <div class="menu">
+      <a href="#works">Works</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">お問い合わせ</a>
+    </div>
+    <button class="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="badge"><b>OPEN</b>新規のご依頼を受付中です</div>
+        <h1 class="maru">つくる人の、<br><span class="hl">ぬくもり</span>ポートフォリオ</h1>
+        <p class="lead">デザインから実装まで、アプリ・LP・ホームページを、心地よい体験に仕立てます。一人でまるごと伴走するので、話が早くて安心です。</p>
+        <div class="hero-btns">
+          <a href="#works" class="btn btn-primary">作品を見る</a>
+          <a href="#contact" class="btn btn-ghost">相談してみる</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card"><div class="img"><span>PORTRAIT / 1200×1500</span></div></div>
+        <div class="float-chip chip-1"><span class="ic">✦</span>Design &amp; Code</div>
+        <div class="float-chip chip-2"><span class="ic">♥</span>制作実績 6+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k maru">WORKS</div>
+        <h2 class="maru">これまでの作品</h2>
+        <p>アプリ・LP・ホームページまで。気になるカテゴリで絞り込んでご覧ください。</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="active" data-f="all">すべて</button>
+        <button data-f="app">アプリ</button>
+        <button data-f="lp">LP</button>
+        <button data-f="hp">HP</button>
+      </div>
+
+      <div class="grid" id="grid">
+        <article class="card" data-cat="app">
+          <div class="thumb"><span>APP UI / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">アプリ</span><span class="year">2025</span></div>
+            <h3 class="maru">暮らしの家計簿アプリ</h3>
+            <p>毎日続けたくなる、やわらかな配色と直感操作。UI設計とフロント実装を担当しました。</p>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
+        <article class="card" data-cat="lp">
+          <div class="thumb"><span>LP HERO / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">LP</span><span class="year">2025</span></div>
+            <h3 class="maru">焙煎香のオンラインストアLP</h3>
+            <p>香りと温度感を伝える縦長LP。ストーリー設計からコピー、実装まで一貫対応。</p>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
+        <article class="card" data-cat="hp">
+          <div class="thumb"><span>WEBSITE / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">HP</span><span class="year">2024</span></div>
+            <h3 class="maru">建築事務所コーポレートサイト</h3>
+            <p>余白と写真で魅せる佇まい。更新しやすいCMS連携の構成にしました。</p>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
+        <article class="card" data-cat="app">
+          <div class="thumb"><span>APP UI / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">アプリ</span><span class="year">2024</span></div>
+            <h3 class="maru">読書記録アプリ</h3>
+            <p>本棚のような一覧と、静かな時間に寄り添うトーン。マークアップからデザイン全般を担当。</p>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
+        <article class="card" data-cat="hp">
+          <div class="thumb"><span>WEBSITE / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">HP</span><span class="year">2024</span></div>
+            <h3 class="maru">パン屋さんのお店サイト</h3>
+            <p>あたたかな素材感と写真主役のレイアウト。来店導線を重視しました。</p>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
+        <article class="card" data-cat="lp">
+          <div class="thumb"><span>LP HERO / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">LP</span><span class="year">2023</span></div>
+            <h3 class="maru">ワークショップ募集LP</h3>
+            <p>申込までの離脱を減らす情報設計。やわらかなトーンで安心感を演出しました。</p>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services" style="background:var(--bg-warm);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k maru">SERVICES</div>
+        <h2 class="maru">できること</h2>
+        <p>「考える」「作る」「届ける」。やりたいことを、ぶれずに早く形にできます。</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc">
+          <div class="ic">🎨</div>
+          <h3 class="maru">UI / UX デザイン</h3>
+          <p>使う人の気持ちに寄り添った設計。情報整理からビジュアルまで、迷わせないデザインを。</p>
+          <ul><li>アプリ・Web UI設計</li><li>プロトタイプ</li><li>デザインシステム</li></ul>
+        </div>
+        <div class="svc">
+          <div class="ic">💻</div>
+          <h3 class="maru">フロントエンド実装</h3>
+          <p>デザインそのままの美しさで動くものに。速度やアクセシビリティも丁寧に。</p>
+          <ul><li>レスポンシブ実装</li><li>React / 素のJS</li><li>CMS・フォーム連携</li></ul>
+        </div>
+        <div class="svc">
+          <div class="ic">🖥️</div>
+          <h3 class="maru">サイト / LP制作</h3>
+          <p>目的からの逆算で構成設計。コピーと導線まで、成果につなげる一手に。</p>
+          <ul><li>コーポレートサイト</li><li>ランディングページ</li><li>運用・改善</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k maru">ABOUT</div>
+        <h2 class="maru">わたしについて</h2>
+      </div>
+      <div class="about-grid">
+        <div class="hero-card"><div class="img"><span>PORTRAIT / 1200×1200</span></div></div>
+        <div class="about-text">
+          <p>デザイナー兼エンジニアとして、個人事業・受託の両面で活動しています。見た目だけでも、動きだけでもない、その両方をちゃんとつかみ取った体験づくりを大切にしています。</p>
+          <p>小さなお店から事業者の方まで、規模や分野を問わず、らしさを引き出すのが得意です。まずは気軽に、お話を聞かせてください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact" style="padding-top:0;">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-left">
+          <h3 class="maru">お気軽に<br>ご相談ください</h3>
+          <p>ご相談・お見積りは無料です。内容が固まっていない段階のふんわりご相談も大歓迎。2営業日以内にお返信します。</p>
+          <div class="info">
+            <div><span class="ic">✉</span><a href="mailto:hello@example.com">hello@example.com</a></div>
+            <div><span class="ic">📍</span>Tokyo, Japan</div>
+            <div><span class="ic">⏱</span>2営業日以内に返信</div>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent='送信しました ✓';">
+          <div class="field"><label>お名前</label><input type="text" placeholder="山田 太郎" required></div>
+          <div class="field"><label>会社名 / 屋号</label><input type="text" placeholder="任意"></div>
+          <div class="field full"><label>メールアドレス</label><input type="email" placeholder="you@example.com" required></div>
+          <div class="field full"><label>ご依頼の種類</label>
+            <select><option>アプリ制作</option><option>LP制作</option><option>コーポレートサイト</option><option>その他・相談から</option></select>
+          </div>
+          <div class="field full"><label>ご相談内容</label><textarea placeholder="ご予算・希望時期・参考サイトなど、わかる範囲でお書きください。"></textarea></div>
+          <div class="submit"><button type="submit">送信する</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand maru"><span class="dot">M</span>佐藤 みなと</a>
+      <div class="soc">
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">note</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Minato Sato. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
