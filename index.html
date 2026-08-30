@@ -3,8 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>佐藤 みなと — Portfolio</title>
-<meta name="description" content="デザインから実装まで一人で伴走するデザイナー兼エンジニアのポートフォリオ。アプリ・LP・ホームページ制作。">
+<title>anchstone — Portfolio</title>
+<meta name="description" content="個人開発でモバイルアプリを企画・設計・実装・運用まで一気通貫で手がけるエンジニア anchstone のポートフォリオ。React Native / Spring Boot。">
+
+<link rel="canonical" href="https://anchstone.com/">
+
+<!-- Icons -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#C98343">
+
+<!-- OGP / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="anchstone">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://anchstone.com/">
+<meta property="og:title" content="anchstone — Portfolio">
+<meta property="og:description" content="企画・設計から実装、リリース後の運用まで。モバイルアプリ・サーバーAPI・管理画面を一人で一気通貫。">
+<meta property="og:image" content="https://anchstone.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="anchstone — 個人開発で、アプリをまるごとつくる。">
+<meta name="twitter:card" content="summary_large_image">
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,14 +41,15 @@
 
 <header>
   <nav class="nav">
-    <a href="#top" class="brand"><span class="dot maru">M</span>佐藤 みなと</a>
-    <div class="menu">
+    <a href="#top" class="brand"><span class="dot maru">a</span>anchstone</a>
+    <div class="menu" id="menu">
       <a href="#works">Works</a>
+      <a href="#skills">Skills</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#contact" class="cta">お問い合わせ</a>
     </div>
-    <button class="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="メニューを開く" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
@@ -38,8 +60,8 @@
     <div class="wrap hero-inner">
       <div>
         <div class="badge"><b>OPEN</b>新規のご依頼を受付中です</div>
-        <h1 class="maru">つくる人の、<br><span class="hl">ぬくもり</span>ポートフォリオ</h1>
-        <p class="lead">デザインから実装まで、アプリ・LP・ホームページを、心地よい体験に仕立てます。一人でまるごと伴走するので、話が早くて安心です。</p>
+        <h1 class="maru">個人開発で、<br>アプリを<span class="hl">まるごと</span>つくる。</h1>
+        <p class="lead">企画・設計から実装、リリース後の運用まで。モバイルアプリ・サーバーAPI・管理画面を一人で一気通貫。だから、話が早くて柔軟です。</p>
         <div class="hero-btns">
           <a href="#works" class="btn btn-primary">作品を見る</a>
           <a href="#contact" class="btn btn-ghost">相談してみる</a>
@@ -47,8 +69,8 @@
       </div>
       <div class="hero-visual">
         <div class="hero-card"><div class="img"><span>PORTRAIT / 1200×1500</span></div></div>
-        <div class="float-chip chip-1"><span class="ic">✦</span>Design &amp; Code</div>
-        <div class="float-chip chip-2"><span class="ic">♥</span>制作実績 6+</div>
+        <div class="float-chip chip-1"><span class="ic">✦</span>Mobile &amp; Server</div>
+        <div class="float-chip chip-2"><span class="ic">♥</span>リリース 2アプリ</div>
       </div>
     </div>
   </section>
@@ -59,71 +81,110 @@
       <div class="sec-head">
         <div class="k maru">WORKS</div>
         <h2 class="maru">これまでの作品</h2>
-        <p>アプリ・LP・ホームページまで。気になるカテゴリで絞り込んでご覧ください。</p>
+        <p>個人で企画から運用まで手がけたアプリ・制作物です。気になるカテゴリで絞り込んでご覧ください。</p>
       </div>
 
       <div class="filters" id="filters">
         <button class="active" data-f="all">すべて</button>
         <button data-f="app">アプリ</button>
-        <button data-f="lp">LP</button>
-        <button data-f="hp">HP</button>
+        <button data-f="fullstack">フルスタック</button>
+        <button data-f="web">Web</button>
       </div>
 
       <div class="grid" id="grid">
+        <article class="card" data-cat="fullstack">
+          <div class="thumb"><span>APP UI / 1600×1000</span></div>
+          <div class="card-body">
+            <div class="card-top"><span class="tag">フルスタック</span><span class="year">2025</span></div>
+            <h3 class="maru">メダルコレクター</h3>
+            <p>メダルゲームの収支を記録・分析するアプリ。モバイルアプリ・サーバーAPI・管理画面まで全レイヤーを一人で設計・実装しました。</p>
+            <ul class="stack"><li>React Native</li><li>TypeScript</li><li>Spring Boot</li><li>SQLite</li></ul>
+            <span class="more maru">詳しく見る</span>
+          </div>
+        </article>
         <article class="card" data-cat="app">
           <div class="thumb"><span>APP UI / 1600×1000</span></div>
           <div class="card-body">
             <div class="card-top"><span class="tag">アプリ</span><span class="year">2025</span></div>
-            <h3 class="maru">暮らしの家計簿アプリ</h3>
-            <p>毎日続けたくなる、やわらかな配色と直感操作。UI設計とフロント実装を担当しました。</p>
+            <h3 class="maru">スイングノート</h3>
+            <p>ゴルフの練習やラウンドをカレンダーで記録するアプリ。オフラインでも快適に動く、迷わないシンプルなUIにこだわりました。</p>
+            <ul class="stack"><li>React Native</li><li>Expo</li><li>SQLite</li><li>Zustand</li></ul>
             <span class="more maru">詳しく見る</span>
           </div>
         </article>
-        <article class="card" data-cat="lp">
-          <div class="thumb"><span>LP HERO / 1600×1000</span></div>
-          <div class="card-body">
-            <div class="card-top"><span class="tag">LP</span><span class="year">2025</span></div>
-            <h3 class="maru">焙煎香のオンラインストアLP</h3>
-            <p>香りと温度感を伝える縦長LP。ストーリー設計からコピー、実装まで一貫対応。</p>
-            <span class="more maru">詳しく見る</span>
-          </div>
-        </article>
-        <article class="card" data-cat="hp">
+        <article class="card" data-cat="web">
           <div class="thumb"><span>WEBSITE / 1600×1000</span></div>
           <div class="card-body">
-            <div class="card-top"><span class="tag">HP</span><span class="year">2024</span></div>
-            <h3 class="maru">建築事務所コーポレートサイト</h3>
-            <p>余白と写真で魅せる佇まい。更新しやすいCMS連携の構成にしました。</p>
+            <div class="card-top"><span class="tag">Web</span><span class="year">2026</span></div>
+            <h3 class="maru">ポートフォリオサイト</h3>
+            <p>このサイト。デザイントークンの設計から、フレームワークに頼らず手書きのHTML/CSS/JSで実装しています。</p>
+            <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
             <span class="more maru">詳しく見る</span>
           </div>
         </article>
-        <article class="card" data-cat="app">
-          <div class="thumb"><span>APP UI / 1600×1000</span></div>
-          <div class="card-body">
-            <div class="card-top"><span class="tag">アプリ</span><span class="year">2024</span></div>
-            <h3 class="maru">読書記録アプリ</h3>
-            <p>本棚のような一覧と、静かな時間に寄り添うトーン。マークアップからデザイン全般を担当。</p>
-            <span class="more maru">詳しく見る</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS & 経歴 -->
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k maru">SKILLS</div>
+        <h2 class="maru">スキルと経歴</h2>
+        <p>受託開発で培ったバックエンド・マネジメントの経験と、個人開発で広げたモバイルの技術です。</p>
+      </div>
+
+      <div class="svc-grid skill-grid">
+        <div class="svc">
+          <div class="ic">🛠️</div>
+          <h3 class="maru">バックエンド / システム開発</h3>
+          <p>9年以上、自社サービスの設計・開発・運用保守を一貫して担当してきた中心領域です。</p>
+          <ul><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>MySQL</li><li>REST API</li><li>SQLチューニング</li></ul>
+        </div>
+        <div class="svc">
+          <div class="ic">☁️</div>
+          <h3 class="maru">インフラ / 運用・保守</h3>
+          <p>AWSの構築から監視・障害対応まで。システムの安定運用を支えます。</p>
+          <ul><li>AWS</li><li>Linux</li><li>Zabbix</li><li>Jenkins</li><li>監視・障害対応</li></ul>
+        </div>
+        <div class="svc">
+          <div class="ic">📱</div>
+          <h3 class="maru">フロント / モバイル</h3>
+          <p>クロスプラットフォームで、アプリを企画から実装まで一人で形にします。</p>
+          <ul><li>React Native</li><li>Expo</li><li>React</li><li>TypeScript</li><li>HTML / CSS</li></ul>
+        </div>
+        <div class="svc">
+          <div class="ic">🧭</div>
+          <h3 class="maru">マネジメント</h3>
+          <p>要件定義から顧客折衝、チームのリードまで。関係者の認識をそろえて前に進めます。</p>
+          <ul><li>要件定義</li><li>顧客折衝</li><li>PM / PL（最大6名）</li><li>ベンダーコントロール</li></ul>
+        </div>
+      </div>
+
+      <div class="sub-head maru">経歴</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="yr">2017<br>–2024</div>
+          <div class="body">
+            <h4 class="maru">チケット系IT企業 / 自社サービス開発</h4>
+            <p>プロジェクトリーダー・マネージャーとして、チケット流通プラットフォーム（API）・チケットECサイト・改札システム連携など複数の自社サービスを、要件定義から運用・保守まで一貫して担当。Java / Spring Boot / PostgreSQL / AWS。</p>
           </div>
-        </article>
-        <article class="card" data-cat="hp">
-          <div class="thumb"><span>WEBSITE / 1600×1000</span></div>
-          <div class="card-body">
-            <div class="card-top"><span class="tag">HP</span><span class="year">2024</span></div>
-            <h3 class="maru">パン屋さんのお店サイト</h3>
-            <p>あたたかな素材感と写真主役のレイアウト。来店導線を重視しました。</p>
-            <span class="more maru">詳しく見る</span>
+        </div>
+        <div class="tl-item">
+          <div class="yr">2025<br>–現在</div>
+          <div class="body">
+            <h4 class="maru">通信事業会社</h4>
+            <p>プロジェクトリーダーとして、SMS送信サービスの新規開発に従事。要件定義から設計・実装・テストまでをリード。Java / Spring Boot / Thymeleaf / MySQL。</p>
           </div>
-        </article>
-        <article class="card" data-cat="lp">
-          <div class="thumb"><span>LP HERO / 1600×1000</span></div>
-          <div class="card-body">
-            <div class="card-top"><span class="tag">LP</span><span class="year">2023</span></div>
-            <h3 class="maru">ワークショップ募集LP</h3>
-            <p>申込までの離脱を減らす情報設計。やわらかなトーンで安心感を演出しました。</p>
-            <span class="more maru">詳しく見る</span>
+        </div>
+        <div class="tl-item">
+          <div class="yr">2025<br>–</div>
+          <div class="body">
+            <h4 class="maru">個人開発 / 屋号「Anchstone」始動</h4>
+            <p>企画から設計・実装・運用まで一気通貫で、モバイルアプリ「メダルコレクター」「スイングノート」をリリース。資格：Oracle Certified Java Programmer, Silver SE 8。</p>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -134,71 +195,90 @@
       <div class="sec-head">
         <div class="k maru">SERVICES</div>
         <h2 class="maru">できること</h2>
-        <p>「考える」「作る」「届ける」。やりたいことを、ぶれずに早く形にできます。</p>
+        <p>「考える」「作る」「届ける」。アプリからサーバーまで、ぶれずに早く形にできます。</p>
       </div>
       <div class="svc-grid">
         <div class="svc">
-          <div class="ic">🎨</div>
-          <h3 class="maru">UI / UX デザイン</h3>
-          <p>使う人の気持ちに寄り添った設計。情報整理からビジュアルまで、迷わせないデザインを。</p>
-          <ul><li>アプリ・Web UI設計</li><li>プロトタイプ</li><li>デザインシステム</li></ul>
+          <div class="ic">📱</div>
+          <h3 class="maru">モバイルアプリ開発</h3>
+          <p>React Native / Expo でiOS・Androidを同時開発。ストア申請やリリース後の運用まで対応します。</p>
+          <ul><li>アプリ設計</li><li>クロスプラットフォーム</li><li>ストア申請</li></ul>
         </div>
         <div class="svc">
-          <div class="ic">💻</div>
-          <h3 class="maru">フロントエンド実装</h3>
-          <p>デザインそのままの美しさで動くものに。速度やアクセシビリティも丁寧に。</p>
-          <ul><li>レスポンシブ実装</li><li>React / 素のJS</li><li>CMS・フォーム連携</li></ul>
+          <div class="ic">🖧</div>
+          <h3 class="maru">バックエンド / API</h3>
+          <p>Spring Boot による REST API、DB設計、管理画面まで。アプリの裏側をまるごと引き受けます。</p>
+          <ul><li>REST API</li><li>DB設計</li><li>管理画面</li></ul>
         </div>
         <div class="svc">
-          <div class="ic">🖥️</div>
-          <h3 class="maru">サイト / LP制作</h3>
-          <p>目的からの逆算で構成設計。コピーと導線まで、成果につなげる一手に。</p>
+          <div class="ic">🌐</div>
+          <h3 class="maru">Web制作 / LP</h3>
+          <p>目的からの逆算で構成設計。コーポレートサイトやLPを、実装から運用改善まで一貫対応。</p>
           <ul><li>コーポレートサイト</li><li>ランディングページ</li><li>運用・改善</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <!-- ABOUT（屋号 anchstone の由来・概要） -->
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec-head">
         <div class="k maru">ABOUT</div>
-        <h2 class="maru">わたしについて</h2>
+        <h2 class="maru">屋号「anchstone」について</h2>
+        <p>2つの「なくてはならない存在」を、ひとつに。</p>
       </div>
       <div class="about-grid">
         <div class="hero-card"><div class="img"><span>PORTRAIT / 1200×1200</span></div></div>
         <div class="about-text">
-          <p>デザイナー兼エンジニアとして、個人事業・受託の両面で活動しています。見た目だけでも、動きだけでもない、その両方をちゃんとつかみ取った体験づくりを大切にしています。</p>
-          <p>小さなお店から事業者の方まで、規模や分野を問わず、らしさを引き出すのが得意です。まずは気軽に、お話を聞かせてください。</p>
+          <div class="origin">
+            <div class="origin-item"><span class="oc">⚓</span><div><b class="maru">Anchor</b><span>錨 — 繋ぎ止める</span></div></div>
+            <div class="origin-plus maru">＋</div>
+            <div class="origin-item"><span class="oc">🏛️</span><div><b class="maru">Keystone</b><span>要石 — 頂点を支える</span></div></div>
+          </div>
+          <p>「anchstone（アンクストン）」は、船をしっかり繋ぎ止める<b>錨（Anchor）</b>と、アーチ状の建造物を中央の頂点から下支えする<b>要石（Keystone）</b>を掛け合わせた造語です。どちらも、普段は目立たないけれど、全体を成立させるために決して欠かせない大切なパーツ。目に見えないIT・デジタルの領域で、ビジネスや暮らしの「なくてはならない下支え」になる——そんな決意を名前に込めました。</p>
+          <p>大切にしているのは、ただシステムを構築することではありません。自然に自生する<b>苔</b>のように、当たり前にそこへ在り、周囲の環境をやさしく包みながら、全体の土台を青々と健やかに保つこと。「ここが繋がっているから安心できる」「この土台があるから、新しく挑戦できる」。そう思っていただける、誠実で軽やか、親しみやすいパートナーとして、あなたの一歩に伴走し続けます。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- CONTACT（フォームは実送信の仕組みが整うまで非表示。現在はメール導線のみ） -->
   <section class="sec" id="contact" style="padding-top:0;">
     <div class="wrap">
-      <div class="contact-card">
+      <div class="contact-card solo">
         <div class="contact-left">
           <h3 class="maru">お気軽に<br>ご相談ください</h3>
-          <p>ご相談・お見積りは無料です。内容が固まっていない段階のふんわりご相談も大歓迎。2営業日以内にお返信します。</p>
+          <p>ご相談・お見積りは無料です。内容が固まっていない段階のふんわりご相談も大歓迎。下のアドレス宛に、ご相談内容・ご予算・希望時期などをわかる範囲でお送りください。2営業日以内にお返信します。</p>
           <div class="info">
-            <div><span class="ic">✉</span><a href="mailto:hello@example.com">hello@example.com</a></div>
-            <div><span class="ic">📍</span>Tokyo, Japan</div>
+            <div><span class="ic">✉</span><a href="mailto:info@anchstone.com">info@anchstone.com</a></div>
+            <div><span class="ic">📍</span>Japan</div>
             <div><span class="ic">⏱</span>2営業日以内に返信</div>
           </div>
+          <div class="contact-cta">
+            <a class="btn btn-primary" href="mailto:info@anchstone.com?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールで相談する</a>
+          </div>
         </div>
+
+        <!-- TODO: 問い合わせフォームは実送信の仕組み（Formspree 等）を用意してから再有効化する。
+             GitHub Pages は静的ホスティングのためフォーム単体では送信できず、
+             どこにも届かないまま「送信しました」と表示してしまうので現在は非表示。
+             再有効化する手順:
+               1. 外部フォームサービスで送信先 info@anchstone.com のフォームを作成
+               2. 下の <form> の onsubmit を削除し、action / method / name 属性を設定
+               3. このコメントを外し、.contact-card から solo クラスを外す
+
         <form onsubmit="event.preventDefault();this.querySelector('button').textContent='送信しました ✓';">
           <div class="field"><label>お名前</label><input type="text" placeholder="山田 太郎" required></div>
           <div class="field"><label>会社名 / 屋号</label><input type="text" placeholder="任意"></div>
           <div class="field full"><label>メールアドレス</label><input type="email" placeholder="you@example.com" required></div>
           <div class="field full"><label>ご依頼の種類</label>
-            <select><option>アプリ制作</option><option>LP制作</option><option>コーポレートサイト</option><option>その他・相談から</option></select>
+            <select><option>アプリ制作</option><option>バックエンド / API</option><option>Web制作・LP</option><option>その他・相談から</option></select>
           </div>
           <div class="field full"><label>ご相談内容</label><textarea placeholder="ご予算・希望時期・参考サイトなど、わかる範囲でお書きください。"></textarea></div>
           <div class="submit"><button type="submit">送信する</button></div>
         </form>
+        -->
       </div>
     </div>
   </section>
@@ -207,15 +287,14 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#top" class="brand maru"><span class="dot">M</span>佐藤 みなと</a>
+      <a href="#top" class="brand maru"><span class="dot">a</span>anchstone</a>
       <div class="soc">
-        <a href="#">Instagram</a>
+        <a href="https://github.com/anchstone" target="_blank" rel="noopener">GitHub</a>
         <a href="#">X</a>
         <a href="#">note</a>
-        <a href="#">GitHub</a>
       </div>
     </div>
-    <div class="copy">© 2026 Minato Sato. All rights reserved.</div>
+    <div class="copy">© 2026 anchstone. All rights reserved.</div>
   </div>
 </footer>
 

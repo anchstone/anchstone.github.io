@@ -52,7 +52,14 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
   display:none; flex-direction:column; gap:5px;
   background:none; border:none; cursor:pointer; padding:10px;
 }
-.burger span{ width:22px; height:2px; background:var(--ink); border-radius:2px; display:block; }
+.burger span{
+  width:22px; height:2px; background:var(--ink); border-radius:2px; display:block;
+  transition:transform var(--t-fast), opacity var(--t-fast);
+}
+/* 開いている間は × に変形（線の間隔5px + 線幅2px = 中心間7px） */
+.nav.open .burger span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav.open .burger span:nth-child(2){ opacity:0; }
+.nav.open .burger span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
 
 /* ============ 2. Buttons ============ */
 .btn{
@@ -186,6 +193,60 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
 .card-body .more::after{ content:"→"; transition:transform var(--t-fast); }
 .card:hover .more::after{ transform:translateX(4px); }
 
+/* 技術スタックの小チップ（Worksカード内） */
+.stack{ list-style:none; display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.stack li{
+  font-size:11.5px; color:var(--ink-soft);
+  background:var(--round); border:1px solid var(--line);
+  padding:4px 11px; border-radius:var(--r-pill);
+}
+
+/* ============ 5b. Skills / 経歴 ============ */
+/* セクション内の小見出し（経歴 など） */
+.sub-head{
+  font-family:var(--maru); font-weight:var(--fw-bold); font-size:var(--fs-xl);
+  text-align:center; margin:60px 0 8px;
+}
+.timeline{ max-width:640px; margin:24px auto 0; }
+.tl-item{ display:grid; grid-template-columns:78px 1fr; gap:22px; }
+.tl-item .yr{
+  font-family:var(--maru); font-weight:var(--fw-bold); color:var(--accent);
+  font-size:var(--fs-md); padding-top:2px;
+}
+.tl-item .body{
+  border-left:2px solid var(--line); padding:0 0 28px 24px; position:relative;
+}
+.tl-item .body::before{
+  content:""; position:absolute; left:-7px; top:4px;
+  width:12px; height:12px; border-radius:50%;
+  background:var(--accent); border:3px solid var(--bg);
+}
+.tl-item:last-child .body{ border-left-color:transparent; padding-bottom:0; }
+.tl-item .body h4{ font-family:var(--maru); font-weight:var(--fw-bold); font-size:var(--fs-base); margin-bottom:6px; }
+.tl-item .body p{ font-size:var(--fs-md); color:var(--ink-soft); line-height:1.8; }
+
+/* スキルカードは 2×2 で見せる（Servicesの3列とは別レイアウト）
+   .svc-grid が後段で再定義されるため、2クラス指定で打ち消されないようにする */
+.svc-grid.skill-grid{ grid-template-columns:repeat(2,1fr); max-width:920px; margin:0 auto; }
+.skill-grid .svc:nth-child(4) .ic{ background:var(--accent-soft); }
+
+/* ============ 7b. About — 屋号の由来チップ（Anchor ＋ Keystone） ============ */
+.origin{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+.origin-item{
+  display:flex; align-items:center; gap:12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
+  padding:11px 16px; box-shadow:var(--shadow-sm);
+}
+.origin-item .oc{
+  width:42px; height:42px; border-radius:12px; flex:none;
+  display:flex; align-items:center; justify-content:center; font-size:21px;
+  background:var(--accent-soft);
+}
+.origin-item:last-child .oc{ background:var(--sage); }
+.origin-item b{ font-size:var(--fs-base); line-height:1.25; display:block; }
+.origin-item span{ font-size:var(--fs-xs); color:var(--ink-faint); }
+.origin-plus{ font-weight:var(--fw-bold); color:var(--accent); font-size:var(--fs-xl); }
+
 /* ============ 6. Services ============ */
 .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .svc{
@@ -231,6 +292,13 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
   width:38px; height:38px; border-radius:var(--r-sm); flex:none;
   background:var(--surface); display:flex; align-items:center; justify-content:center; font-size:var(--fs-lg);
 }
+.contact-cta{ margin-top:30px; }
+
+/* フォーム非表示中の1カラム版。フォーム復活時は HTML の solo を外すだけで戻る */
+.contact-card.solo{
+  grid-template-columns:1fr; max-width:680px; margin:0 auto; text-align:center;
+}
+.contact-card.solo .info{ display:inline-flex; text-align:left; }
 
 form{
   background:var(--surface); border-radius:24px; padding:32px;
@@ -275,10 +343,22 @@ footer{ padding:56px 0 40px; }
 
 /* ============ 10. Responsive ============ */
 @media(max-width:880px){
-  .menu{ display:none; }
   .burger{ display:flex; }
+  .nav{ position:relative; }
+  /* メニューはナビ直下に開くドロップダウンにする（.nav.open で開閉） */
+  .menu{
+    display:none;
+    position:absolute; top:calc(100% + 10px); left:0; right:0;
+    flex-direction:column; align-items:stretch; gap:4px;
+    background:rgba(255,255,255,.96); backdrop-filter:blur(12px);
+    border:1px solid var(--line); border-radius:var(--r); padding:12px;
+    box-shadow:var(--shadow);
+  }
+  .nav.open .menu{ display:flex; }
+  .menu a{ padding:14px 18px; border-radius:var(--r-sm); }
+  .menu .cta{ text-align:center; margin-top:4px; }
   .hero-inner{ grid-template-columns:1fr; gap:40px; }
-  .grid, .svc-grid{ grid-template-columns:1fr; }
+  .grid, .svc-grid, .svc-grid.skill-grid{ grid-template-columns:1fr; }
   .about-grid{ grid-template-columns:1fr; gap:32px; }
   .contact-card{ grid-template-columns:1fr; padding:32px; gap:32px; }
   form{ grid-template-columns:1fr; }
