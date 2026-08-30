@@ -97,6 +97,8 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
   margin-bottom:26px;
 }
 .hero h1 .hl{ position:relative; white-space:nowrap; } /* マーカー下線つきの強調語 */
+/* 語の途中で改行させたくない塊。狭い幅では、この塊ごと次の行へ送られる */
+.hero h1 .nb{ white-space:nowrap; }
 .hero h1 .hl::after{
   content:""; position:absolute; left:-2px; right:-2px; bottom:6px; height:14px;
   background:var(--accent-soft); z-index:-1; border-radius:4px;
@@ -162,6 +164,11 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
 .filters button.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
 
 .grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px; }
+/* 作品が1件だけのとき: 2カラムの大きめカードで主役として見せる */
+.grid.solo{ grid-template-columns:1fr; max-width:960px; margin:0 auto; }
+.grid.solo .card{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:10px; align-items:center; }
+.grid.solo .thumb{ aspect-ratio:4/3; }
+.grid.solo .card-body{ padding:10px 20px 10px 12px; }
 
 .card{
   background:var(--surface); border-radius:var(--r); padding:14px;
@@ -176,6 +183,11 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
   font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-faint);
   background:rgba(255,255,255,.82); padding:5px 10px; border-radius:8px; margin:14px;
 }
+/* アプリアイコンを主役に見せるサムネ（ストライプのプレースホルダーは使わない） */
+.thumb-icon{
+  background:var(--bg-warm); align-items:center; justify-content:center; padding:10%;
+}
+.thumb-icon img{ width:100%; height:auto; max-width:230px; }
 .card-body{ padding:22px 16px 16px; }
 .card-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
 .tag{ /* カテゴリタグ */
@@ -186,12 +198,18 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
 .year{ font-size:var(--fs-xs); color:var(--ink-faint); letter-spacing:0.05em; }
 .card-body h3{ font-family:var(--maru); font-weight:var(--fw-bold); font-size:var(--fs-xl); margin-bottom:9px; line-height:1.45; }
 .card-body p{ font-size:var(--fs-md); color:var(--ink-soft); line-height:1.8; }
-.card-body .more{
-  margin-top:16px; display:inline-flex; align-items:center; gap:7px;
-  font-size:13.5px; font-weight:var(--fw-medium); color:var(--accent); font-family:var(--maru);
+.card-body p + p{ margin-top:14px; }
+/* 配信先・関連サイトへの実リンク（旧「詳しく見る」の置き換え） */
+.links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.lnk{
+  font-family:var(--maru); font-weight:var(--fw-medium); font-size:13.5px;
+  color:var(--accent-2); background:var(--accent-soft);
+  padding:9px 18px; border-radius:var(--r-pill);
+  display:inline-flex; align-items:center; gap:7px;
+  transition:background var(--t-fast), color var(--t-fast), transform var(--t-fast);
 }
-.card-body .more::after{ content:"→"; transition:transform var(--t-fast); }
-.card:hover .more::after{ transform:translateX(4px); }
+.lnk::after{ content:"↗"; font-size:12px; }
+.lnk:hover{ background:var(--accent); color:#fff; transform:translateY(-2px); }
 
 /* 技術スタックの小チップ（Worksカード内） */
 .stack{ list-style:none; display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
@@ -201,30 +219,7 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
   padding:4px 11px; border-radius:var(--r-pill);
 }
 
-/* ============ 5b. Skills / 経歴 ============ */
-/* セクション内の小見出し（経歴 など） */
-.sub-head{
-  font-family:var(--maru); font-weight:var(--fw-bold); font-size:var(--fs-xl);
-  text-align:center; margin:60px 0 8px;
-}
-.timeline{ max-width:640px; margin:24px auto 0; }
-.tl-item{ display:grid; grid-template-columns:78px 1fr; gap:22px; }
-.tl-item .yr{
-  font-family:var(--maru); font-weight:var(--fw-bold); color:var(--accent);
-  font-size:var(--fs-md); padding-top:2px;
-}
-.tl-item .body{
-  border-left:2px solid var(--line); padding:0 0 28px 24px; position:relative;
-}
-.tl-item .body::before{
-  content:""; position:absolute; left:-7px; top:4px;
-  width:12px; height:12px; border-radius:50%;
-  background:var(--accent); border:3px solid var(--bg);
-}
-.tl-item:last-child .body{ border-left-color:transparent; padding-bottom:0; }
-.tl-item .body h4{ font-family:var(--maru); font-weight:var(--fw-bold); font-size:var(--fs-base); margin-bottom:6px; }
-.tl-item .body p{ font-size:var(--fs-md); color:var(--ink-soft); line-height:1.8; }
-
+/* ============ 5b. Skills ============ */
 /* スキルカードは 2×2 で見せる（Servicesの3列とは別レイアウト）
    .svc-grid が後段で再定義されるため、2クラス指定で打ち消されないようにする */
 .svc-grid.skill-grid{ grid-template-columns:repeat(2,1fr); max-width:920px; margin:0 auto; }
@@ -233,16 +228,9 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
 /* ============ 7b. About — 屋号の由来チップ（Anchor ＋ Keystone） ============ */
 .origin{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
 .origin-item{
-  display:flex; align-items:center; gap:12px;
   background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
-  padding:11px 16px; box-shadow:var(--shadow-sm);
+  padding:13px 20px; box-shadow:var(--shadow-sm);
 }
-.origin-item .oc{
-  width:42px; height:42px; border-radius:12px; flex:none;
-  display:flex; align-items:center; justify-content:center; font-size:21px;
-  background:var(--accent-soft);
-}
-.origin-item:last-child .oc{ background:var(--sage); }
 .origin-item b{ font-size:var(--fs-base); line-height:1.25; display:block; }
 .origin-item span{ font-size:var(--fs-xs); color:var(--ink-faint); }
 .origin-plus{ font-weight:var(--fw-bold); color:var(--accent); font-size:var(--fs-xl); }
@@ -294,11 +282,17 @@ header{ position:sticky; top:18px; z-index:var(--z-header); }
 }
 .contact-cta{ margin-top:30px; }
 
-/* フォーム非表示中の1カラム版。フォーム復活時は HTML の solo を外すだけで戻る */
+/* フォーム非表示中の1カラム版。フォーム復活時は HTML の solo を外すだけで戻る。
+   中身が少ないぶん、PC幅では連絡先を横1列にして間延びを防ぐ（狭い幅では縦に戻す） */
 .contact-card.solo{
-  grid-template-columns:1fr; max-width:680px; margin:0 auto; text-align:center;
+  grid-template-columns:1fr; max-width:760px; margin:0 auto;
+  text-align:center; padding:48px;
 }
-.contact-card.solo .info{ display:inline-flex; text-align:left; }
+.contact-card.solo .contact-left p{ max-width:560px; margin:0 auto 26px; }
+.contact-card.solo .info{
+  flex-direction:row; flex-wrap:wrap; justify-content:center; gap:12px 26px;
+}
+.contact-card.solo .contact-cta{ margin-top:26px; }
 
 form{
   background:var(--surface); border-radius:24px; padding:32px;
@@ -329,16 +323,10 @@ form{
 footer{ padding:56px 0 40px; }
 .foot{
   background:var(--ink); border-radius:30px; padding:44px 48px;
-  display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
+  display:flex; justify-content:center; align-items:center; gap:24px; flex-wrap:wrap;
 }
 .foot .brand{ color:#fff; }
 .foot .brand .dot{ background:var(--accent); }
-.foot .soc{ display:flex; gap:10px; flex-wrap:wrap; }
-.foot .soc a{
-  font-size:var(--fs-sm); color:#D9C7B4; background:rgba(255,255,255,.08);
-  padding:8px 16px; border-radius:var(--r-pill); transition:background var(--t-fast);
-}
-.foot .soc a:hover{ background:rgba(255,255,255,.18); color:#fff; }
 .copy{ text-align:center; font-size:var(--fs-xs); color:var(--ink-faint); margin-top:24px; }
 
 /* ============ 10. Responsive ============ */
@@ -359,8 +347,15 @@ footer{ padding:56px 0 40px; }
   .menu .cta{ text-align:center; margin-top:4px; }
   .hero-inner{ grid-template-columns:1fr; gap:40px; }
   .grid, .svc-grid, .svc-grid.skill-grid{ grid-template-columns:1fr; }
+  .grid.solo .card{ grid-template-columns:1fr; }
+  .grid.solo .card-body{ padding:22px 16px 16px; }
   .about-grid{ grid-template-columns:1fr; gap:32px; }
+  /* 由来チップ: 幅が足りないと flex-wrap で「＋」だけが横に取り残されるので縦積みにする */
+  .origin{ flex-direction:column; align-items:stretch; gap:10px; }
+  .origin-plus{ text-align:center; line-height:1; }
   .contact-card{ grid-template-columns:1fr; padding:32px; gap:32px; }
+  .contact-card.solo{ padding:32px; }
+  .contact-card.solo .info{ display:inline-flex; flex-direction:column; text-align:left; }
   form{ grid-template-columns:1fr; }
   .float-chip{ display:none; }
 }

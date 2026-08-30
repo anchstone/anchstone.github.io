@@ -60,7 +60,7 @@
     <div class="wrap hero-inner">
       <div>
         <div class="badge"><b>OPEN</b>新規のご依頼を受付中です</div>
-        <h1 class="maru">個人開発で、<br>アプリを<span class="hl">まるごと</span>つくる。</h1>
+        <h1 class="maru">個人開発で、<br>アプリを<span class="hl">まるごと</span><span class="nb">つくる。</span></h1>
         <p class="lead">企画・設計から実装、リリース後の運用まで。モバイルアプリ・サーバーAPI・管理画面を一人で一気通貫。だから、話が早くて柔軟です。</p>
         <div class="hero-btns">
           <a href="#works" class="btn btn-primary">作品を見る</a>
@@ -81,57 +81,35 @@
       <div class="sec-head">
         <div class="k maru">WORKS</div>
         <h2 class="maru">これまでの作品</h2>
-        <p>個人で企画から運用まで手がけたアプリ・制作物です。気になるカテゴリで絞り込んでご覧ください。</p>
+        <p>企画から設計・実装・運用まで、一人で手がけてリリースしたアプリです。</p>
       </div>
 
-      <div class="filters" id="filters">
-        <button class="active" data-f="all">すべて</button>
-        <button data-f="app">アプリ</button>
-        <button data-f="fullstack">フルスタック</button>
-        <button data-f="web">Web</button>
-      </div>
-
-      <div class="grid" id="grid">
-        <article class="card" data-cat="fullstack">
-          <div class="thumb"><span>APP UI / 1600×1000</span></div>
-          <div class="card-body">
-            <div class="card-top"><span class="tag">フルスタック</span><span class="year">2025</span></div>
-            <h3 class="maru">メダルコレクター</h3>
-            <p>メダルゲームの収支を記録・分析するアプリ。モバイルアプリ・サーバーAPI・管理画面まで全レイヤーを一人で設計・実装しました。</p>
-            <ul class="stack"><li>React Native</li><li>TypeScript</li><li>Spring Boot</li><li>SQLite</li></ul>
-            <span class="more maru">詳しく見る</span>
-          </div>
-        </article>
+      <div class="grid solo" id="grid">
         <article class="card" data-cat="app">
-          <div class="thumb"><span>APP UI / 1600×1000</span></div>
+          <div class="thumb thumb-icon"><img src="assets/stabachecker.png" alt="スタバチェッカーのアプリアイコン" width="512" height="512" loading="lazy" decoding="async"></div>
           <div class="card-body">
-            <div class="card-top"><span class="tag">アプリ</span><span class="year">2025</span></div>
-            <h3 class="maru">スイングノート</h3>
-            <p>ゴルフの練習やラウンドをカレンダーで記録するアプリ。オフラインでも快適に動く、迷わないシンプルなUIにこだわりました。</p>
-            <ul class="stack"><li>React Native</li><li>Expo</li><li>SQLite</li><li>Zustand</li></ul>
-            <span class="more maru">詳しく見る</span>
-          </div>
-        </article>
-        <article class="card" data-cat="web">
-          <div class="thumb"><span>WEBSITE / 1600×1000</span></div>
-          <div class="card-body">
-            <div class="card-top"><span class="tag">Web</span><span class="year">2026</span></div>
-            <h3 class="maru">ポートフォリオサイト</h3>
-            <p>このサイト。デザイントークンの設計から、フレームワークに頼らず手書きのHTML/CSS/JSで実装しています。</p>
-            <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <span class="more maru">詳しく見る</span>
+            <div class="card-top"><span class="tag">アプリ</span><span class="year">2026</span></div>
+            <h3 class="maru">スタバチェッカー</h3>
+            <p>行ったスターバックスを記録して、日本を塗りつぶすアプリ。全国2,100店舗以上をワンタップでチェックインでき、訪問履歴も都道府県ごとの制覇マップも、すべて端末の中だけで“ゆるく・楽しく”育てられます。</p>
+            <p>店舗マスタは公式の店舗検索APIから自作のPythonスクリプトで収集し、週次のCIで自動更新。地図はAPIキー不要の MapLibre + OpenStreetMap、制覇マップはSVGで自作して、オフラインでも動くことを優先しました。企画・設計・実装からストア申請、リリース後の運用まで一人で担当し、iOS / Android 両ストアで公開中です。</p>
+            <ul class="stack"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>SQLite</li><li>MapLibre</li><li>Zustand</li><li>Python</li></ul>
+            <div class="links">
+              <a class="lnk" href="https://apps.apple.com/jp/app/id6781116854" target="_blank" rel="noopener">App Store</a>
+              <a class="lnk" href="https://play.google.com/store/apps/details?id=com.stabachecker.app" target="_blank" rel="noopener">Google Play</a>
+              <a class="lnk" href="https://stabachecker-site.web.app/" target="_blank" rel="noopener">公式サイト</a>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS & 経歴 -->
+  <!-- SKILLS -->
   <section class="sec" id="skills">
     <div class="wrap">
       <div class="sec-head">
         <div class="k maru">SKILLS</div>
-        <h2 class="maru">スキルと経歴</h2>
+        <h2 class="maru">スキル</h2>
         <p>受託開発で培ったバックエンド・マネジメントの経験と、個人開発で広げたモバイルの技術です。</p>
       </div>
 
@@ -159,31 +137,6 @@
           <h3 class="maru">マネジメント</h3>
           <p>要件定義から顧客折衝、チームのリードまで。関係者の認識をそろえて前に進めます。</p>
           <ul><li>要件定義</li><li>顧客折衝</li><li>PM / PL（最大6名）</li><li>ベンダーコントロール</li></ul>
-        </div>
-      </div>
-
-      <div class="sub-head maru">経歴</div>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="yr">2017<br>–2024</div>
-          <div class="body">
-            <h4 class="maru">チケット系IT企業 / 自社サービス開発</h4>
-            <p>プロジェクトリーダー・マネージャーとして、チケット流通プラットフォーム（API）・チケットECサイト・改札システム連携など複数の自社サービスを、要件定義から運用・保守まで一貫して担当。Java / Spring Boot / PostgreSQL / AWS。</p>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="yr">2025<br>–現在</div>
-          <div class="body">
-            <h4 class="maru">通信事業会社</h4>
-            <p>プロジェクトリーダーとして、SMS送信サービスの新規開発に従事。要件定義から設計・実装・テストまでをリード。Java / Spring Boot / Thymeleaf / MySQL。</p>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="yr">2025<br>–</div>
-          <div class="body">
-            <h4 class="maru">個人開発 / 屋号「Anchstone」始動</h4>
-            <p>企画から設計・実装・運用まで一気通貫で、モバイルアプリ「メダルコレクター」「スイングノート」をリリース。資格：Oracle Certified Java Programmer, Silver SE 8。</p>
-          </div>
         </div>
       </div>
     </div>
@@ -232,9 +185,9 @@
         <div class="hero-card"><div class="img"><span>PORTRAIT / 1200×1200</span></div></div>
         <div class="about-text">
           <div class="origin">
-            <div class="origin-item"><span class="oc">⚓</span><div><b class="maru">Anchor</b><span>錨 — 繋ぎ止める</span></div></div>
+            <div class="origin-item"><b class="maru">Anchor</b><span>錨 — 繋ぎ止める</span></div>
             <div class="origin-plus maru">＋</div>
-            <div class="origin-item"><span class="oc">🏛️</span><div><b class="maru">Keystone</b><span>要石 — 頂点を支える</span></div></div>
+            <div class="origin-item"><b class="maru">Keystone</b><span>要石 — 頂点を支える</span></div>
           </div>
           <p>「anchstone（アンクストン）」は、船をしっかり繋ぎ止める<b>錨（Anchor）</b>と、アーチ状の建造物を中央の頂点から下支えする<b>要石（Keystone）</b>を掛け合わせた造語です。どちらも、普段は目立たないけれど、全体を成立させるために決して欠かせない大切なパーツ。目に見えないIT・デジタルの領域で、ビジネスや暮らしの「なくてはならない下支え」になる——そんな決意を名前に込めました。</p>
           <p>大切にしているのは、ただシステムを構築することではありません。自然に自生する<b>苔</b>のように、当たり前にそこへ在り、周囲の環境をやさしく包みながら、全体の土台を青々と健やかに保つこと。「ここが繋がっているから安心できる」「この土台があるから、新しく挑戦できる」。そう思っていただける、誠実で軽やか、親しみやすいパートナーとして、あなたの一歩に伴走し続けます。</p>
@@ -288,11 +241,6 @@
   <div class="wrap">
     <div class="foot">
       <a href="#top" class="brand maru"><span class="dot">a</span>anchstone</a>
-      <div class="soc">
-        <a href="https://github.com/anchstone" target="_blank" rel="noopener">GitHub</a>
-        <a href="#">X</a>
-        <a href="#">note</a>
-      </div>
     </div>
     <div class="copy">© 2026 anchstone. All rights reserved.</div>
   </div>
